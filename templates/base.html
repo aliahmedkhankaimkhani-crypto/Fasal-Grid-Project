@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fasal Grid helps farmers interpret local weather and plan crop activities." data-en="Fasal Grid helps farmers interpret local weather and plan crop activities." data-ur="فصل گرڈ کسانوں کو مقامی موسم سمجھنے اور فصلوں کی سرگرمیوں کی منصوبہ بندی میں مدد دیتا ہے۔">
+  <title>{% block title %}Fasal Grid | Smarter farming decisions{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/fasal-grid-logo.png') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a class="brand" href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='img/fasal-grid-logo.png') }}" alt="Fasal Grid logo" onerror="this.style.display='none'">
+      <span data-en="Fasal Grid" data-ur="فصل گرڈ">Fasal <b>Grid</b></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <div class="nav-links" id="navLinks">
+      <div class="language-switch">
+    <span data-en="EN" data-ur="انگریزی">EN</span>
+    <label class="switch">
+        <input type="checkbox" id="languageToggle">
+        <span class="slider"></span>
+    </label>
+    <span data-en="اردو" data-ur="اردو">اردو</span>
+</div>
+      <a href="{{ url_for('index') }}" data-en="Home" data-ur="ڈیش بورڈ">Home</a>
+      <a href="{{ url_for('about') }}" data-en="About Us" data-ur=" ہمارے بارے میں">About Us</a>
+      <a href="{{ url_for('contact') }}" data-en="Contact Us" data-ur="ہم سے رابطہ کریں">Contact Us</a>
+      <a class="nav-login" href="{{ url_for('contact') }}" data-en="Login" data-ur="لاگ ان کریں">Login</a>
+      <a class="button button-small" href="{{ url_for('contact') }}" data-en="Sign Up" data-ur="سائن اپ کریں">Sign Up</a>
+    </div>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="brand brand-light"><img src="{{ url_for('static', filename='img/fasal-grid-logo.png') }}" alt="" onerror="this.style.display='none'"><span data-en="Fasal Grid" data-ur="فصل گرڈ">Fasal <b>Grid</b></span></div>
+      <p data-en="Weather-aware insights to support more informed agricultural decisions." data-ur="زیادہ باخبر زرعی فیصلوں میں مدد کے لیے موسم سے آگاہ بصیرت۔">Weather-aware insights to support more informed agricultural decisions.</p>
+    </div>
+    <div><h4 data-en="Explore" data-ur="دریافت کریں">Explore</h4><a href="{{ url_for('index') }}" data-en="Home" data-ur="ڈیش بورڈ">Home</a><a href="{{ url_for('about') }}" data-en="About Us" data-ur="ہمارے بارے میں">About Us</a><a href="{{ url_for('contact') }}" data-en="Contact Us" data-ur="ہم سے رابطہ کریں">Contact Us</a></div>
+    <div><h4 data-en="Contact" data-ur="رابطہ">Contact</h4><a href="mailto:info@fasalgrid.tech" data-en="info@fasalgrid.tech" data-ur="info@fasalgrid.tech">info@fasalgrid.tech</a><span data-en="fasalgrid.tech" data-ur="fasalgrid.tech">fasalgrid.tech</span></div>
+    <div><h4 data-en="Important" data-ur="اہم">Important</h4><a href="{{ url_for('about') }}#privacy" data-en="Privacy Policy" data-ur="رازداری کی پالیسی">Privacy Policy</a><a href="{{ url_for('about') }}#terms" data-en="Terms of Use" data-ur="شرائطِ استعمال">Terms of Use</a></div>
+  </div>
+  <div class="container footer-bottom">
+    <span data-en="© Fasal Grid. All rights reserved." data-ur="© فصل گرڈ۔ تمام حقوق محفوظ ہیں۔">© <span id="year"></span> Fasal Grid. All rights reserved.</span>
+    <span data-en="Recommendations are advisory. Consult local agricultural experts before acting." data-ur="سفارشات مشاورتی ہیں۔ عمل کرنے سے پہلے مقامی زرعی ماہرین سے مشورہ کریں۔">Recommendations are advisory. Consult local agricultural experts before acting.</span>
+  </div>
+</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle?.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(open));
+});
+</script>
+{% block scripts %}{% endblock %}
+<script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Fasal Grid | Agricultural Decision Support{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+{% endblock %}
+{% block content %}
+<!-- Introductory hero section -->
+<section class="hero">
+  <div class="container hero-inner" style="background-color: #eaf3f7;">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot"></span> <span data-en="WEATHER-LED FARM PLANNING" data-ur="موسم پر مبنی کاشتکاری کی منصوبہ بندی">WEATHER-LED FARM PLANNING</span></span>
+      <h1 data-en="Make every farming decision more informed." data-ur="کاشتکاری کا ہر فیصلہ زیادہ باخبر بنائیں۔">Make every farming decision<br><em>more informed.</em></h1>
+      <p data-en="Understand local weather, monitor upcoming conditions and plan crop activities with one clear dashboard." data-ur="مقامی موسم کو سمجھیں، آنے والے حالات کی نگرانی کریں اور ایک واضح ڈیش بورڈ سے فصلوں کی سرگرمیوں کی منصوبہ بندی کریں۔">Understand local weather, monitor upcoming conditions and plan crop activities with one clear dashboard.</p>
+      <a class="button" href="#dashboard" data-en="Explore your dashboard ↓" data-ur="اپنا ڈیش بورڈ دیکھیں ↓">Explore your dashboard <span>↓</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Main interactive dashboard: location, satellite, weather, crop and forecast -->
+<section class="container dashboard-section" id="dashboard">
+  <div class="section-heading">
+    <div><span class="eyebrow" data-en="YOUR FARM OVERVIEW" data-ur="آپ کے کھیت کا جائزہ">YOUR FARM OVERVIEW</span><h2 data-en="Local conditions dashboard" data-ur="مقامی حالات کا ڈیش بورڈ">Local conditions dashboard</h2><p data-en="Choose a location and crop to view live weather and tailored screening guidance." data-ur="براہ راست موسم اور مخصوص رہنمائی دیکھنے کے لیے مقام اور فصل کا انتخاب کریں۔">Choose a location and crop to view live weather and tailored screening guidance.</p></div>
+    <span class="live-pill"><i></i> <span data-en="Live data when available" data-ur="دستیاب ہونے پر براہ راست ڈیٹا">Live data when available</span></span>
+  </div>
+
+  <div class="location-bar panel">
+    <div class="location-copy"><span class="location-pin">⌖</span><div><small data-en="SELECTED LOCATION" data-ur="منتخب مقام">SELECTED LOCATION</small><strong id="locationName" data-en="Detecting your location…" data-ur="آپ کے مقام کا پتہ لگایا جا رہا ہے…">Detecting your location…</strong></div></div>
+    <div class="location-controls">
+      <input id="locationInput" type="search" placeholder="Search city, town or district" aria-label="Search location" data-en="Search city, town or district" data-ur="شہر، قصبہ یا ضلع تلاش کریں">
+      <button class="button button-outline" id="searchLocation" data-en="Search" data-ur="تلاش کریں">Search</button>
+      <button class="button button-dark" id="changeLocation" data-en="Change location" data-ur="مقام تبدیل کریں">Change location</button>
+    </div>
+    <div id="searchResults" class="search-results" role="listbox"></div>
+  </div>
+
+  <div class="dashboard-grid">
+    <article class="panel satellite-panel">
+      <div class="panel-heading"><div><span class="eyebrow" data-en="SATELLITE VIEW" data-ur="سیٹلائٹ منظر">SATELLITE VIEW</span><h3 data-en="Area overview" data-ur="علاقے کا جائزہ">Area overview</h3></div><span class="source-label" data-en="NASA GIBS" data-ur="NASA GIBS">NASA GIBS</span></div>
+      <div id="map" aria-label="Satellite map of selected location"></div>
+      <p class="map-note" data-en="Satellite imagery may be delayed or cloud-obscured. It is not parcel-boundary or field-level verification." data-ur="سیٹلائٹ تصاویر میں تاخیر ہو سکتی ہے یا وہ بادلوں سے ڈھکی ہو سکتی ہیں۔ یہ کھیت کی حدود یا زمینی تصدیق نہیں ہے۔">Satellite imagery may be delayed or cloud-obscured. It is not parcel-boundary or field-level verification.</p>
+    </article>
+    <article class="panel weather-panel">
+      <div class="panel-heading"><div><span class="eyebrow" data-en="CURRENT CONDITIONS" data-ur="موجودہ حالات">CURRENT CONDITIONS</span><h3 data-en="Weather snapshot" data-ur="موسم کا جائزہ">Weather snapshot</h3></div><span class="updated" id="updatedAt" data-en="Waiting for data" data-ur="ڈیٹا کا انتظار ہے">Waiting for data</span></div>
+      <div class="temperature-row"><div><strong id="currentTemp">—</strong><span id="weatherDescription" data-en="Loading weather…" data-ur="موسم لوڈ ہو رہا ہے…">Loading weather…</span></div><div class="weather-symbol" id="weatherIcon">☀</div></div>
+      <div class="metrics-grid" id="currentMetrics">
+        <div class="metric"><span data-en="Feels like" data-ur="محسوس ہونے والا درجہ حرارت">Feels like</span><b id="feelsLike">—</b></div>
+        <div class="metric"><span data-en="Humidity" data-ur="نمی">Humidity</span><b id="humidity">—</b></div>
+        <div class="metric"><span data-en="Rainfall" data-ur="بارش">Rainfall</span><b id="rainfall">—</b></div>
+        <div class="metric"><span data-en="Wind" data-ur="ہوا">Wind</span><b id="wind">—</b></div>
+        <div class="metric"><span data-en="Wind gusts" data-ur="ہوا کے جھکڑ">Wind gusts</span><b id="gusts">—</b></div>
+        <div class="metric"><span data-en="Cloud cover" data-ur="بادلوں کا احاطہ">Cloud cover</span><b id="cloud">—</b></div>
+        <div class="metric"><span data-en="Soil temperature" data-ur="مٹی کا درجہ حرارت">Soil temperature</span><b id="soilTemp">—</b></div>
+        <div class="metric"><span data-en="Soil moisture*" data-ur="مٹی کی نمی*">Soil moisture*</span><b id="soilMoisture">—</b></div>
+        <div class="metric"><span data-en="Solar radiation" data-ur="شمسی تابکاری">Solar radiation</span><b id="solar">—</b></div>
+        <div class="metric"><span data-en="ET₀" data-ur="ET₀">ET₀</span><b id="et0">—</b></div>
+      </div>
+      <p class="map-note" data-en="*Grid-estimated soil data, not an on-farm sensor reading. Missing values are shown as unavailable." data-ur="*مٹی کا ڈیٹا گرڈ کے تخمینے پر مبنی ہے، کھیت کے سینسر کی ریڈنگ نہیں۔ غائب اقدار کو دستیاب نہیں دکھایا گیا ہے۔">*Grid-estimated soil data, not an on-farm sensor reading. Missing values are shown as unavailable.</p>
+    </article>
+  </div>
+  <!-- Punjab-specific external website button -->
+  <div id="punjabButtonContainer" class="punjab-button-container" hidden>
+      
+      <a href="{{ url_for('smart_farming.smart') }}" data-en="Open Smart Farming (Punjab)" data-ur="اسمارٹ فارمنگ کھولیں (پنجاب)" class="button">Open Smart Farming (Punjab)</a>
+  </div>
+  <div class="panel crop-panel">
+    <div class="panel-heading"><div><span class="eyebrow" data-en="CROP PROFILE" data-ur="فصل کی تفصیل">CROP PROFILE</span><h3 data-en="What are you growing?" data-ur="آپ کیا کاشت کر رہے ہیں؟">What are you growing?</h3></div><span class="source-label" data-en="Personalise guidance" data-ur="رہنمائی کو ذاتی بنائیں">Personalise guidance</span></div>
+    <div class="crop-controls">
+      <label><span data-en="Crop" data-ur="فصل">Crop</span><select id="cropSelect"><option value="wheat" data-en="Wheat" data-ur="گندم">Wheat</option><option value="rice" data-en="Rice" data-ur="چاول">Rice</option><option value="cotton" data-en="Cotton" data-ur="کپاس">Cotton</option><option value="maize" data-en="Maize" data-ur="مکئی">Maize</option><option value="sugarcane" data-en="Sugarcane" data-ur="گنا">Sugarcane</option><option value="vegetables" data-en="Vegetables" data-ur="سبزیاں">Vegetables</option></select></label>
+      <label><span data-en="Growth stage" data-ur="نمو کا مرحلہ">Growth stage</span><select id="stageSelect"><option value="preparation" data-en="Land preparation" data-ur="زمین کی تیاری">Land preparation</option><option value="sowing" data-en="Sowing / planting" data-ur="بوائی / پودے لگانا">Sowing / planting</option><option value="vegetative" selected data-en="Vegetative growth" data-ur="نباتاتی نشوونما">Vegetative growth</option><option value="flowering" data-en="Flowering / reproductive" data-ur="پھول آنا / تولیدی مرحلہ">Flowering / reproductive</option><option value="maturity" data-en="Maturity" data-ur="پکنے کا مرحلہ">Maturity</option><option value="harvest" data-en="Harvest" data-ur="کٹائی">Harvest</option></select></label>
+      <button class="button" id="updateCrop" data-en="Update recommendations" data-ur="سفارشات اپ ڈیٹ کریں">Update recommendations</button>
+    </div>
+  </div>
+
+  <div class="recommendation-heading"><div><span class="eyebrow" data-en="DECISION SUPPORT" data-ur="فیصلہ سازی میں مدد">DECISION SUPPORT</span><h2 data-en="Recommendations" data-ur="سفارشات">Recommendations</h2><p data-en="Weather-triggered guidance based on your selected crop and growth stage." data-ur="آپ کی منتخب فصل اور نمو کے مرحلے کی بنیاد پر موسم کے مطابق رہنمائی۔">Weather-triggered guidance based on your selected crop and growth stage.</p></div><span class="advisory-tag" data-en="Advisory guidance" data-ur="مشاورتی رہنمائی">Advisory guidance</span></div>
+  <div id="todayRecommendation" class="panel today-recommendation"><div class="loading-line" data-en="Loading recommendations…" data-ur="سفارشات لوڈ ہو رہی ہیں…">Loading recommendations…</div></div>
+
+  <div class="forecast-heading"><div><span class="eyebrow" data-en="PLAN AHEAD" data-ur="آگے کی منصوبہ بندی">PLAN AHEAD</span><h2 data-en="7-day forecast" data-ur="7 دن کی پیش گوئی">7-day forecast</h2></div><span class="forecast-caption" data-en="Forecasts can change as new data arrives." data-ur="نیا ڈیٹا آنے کے ساتھ پیش گوئیاں بدل سکتی ہیں۔">Forecasts can change as new data arrives.</span></div>
+  <div class="forecast-grid" id="forecastGrid"><div class="panel loading-line" data-en="Loading seven-day forecast…" data-ur="سات دن کی پیش گوئی لوڈ ہو رہی ہے…">Loading seven-day forecast…</div></div>
+  <div class="disclaimer-box" data-en="Important: Fasal Grid provides general weather-based screening guidance, not a guaranteed crop prescription. Verify soil conditions, local crop calendars, cultivar requirements and extension advisories before irrigation, spraying, fertilising or harvesting." data-ur="اہم: فصل گرڈ موسم پر مبنی عمومی رہنمائی فراہم کرتا ہے، یہ کوئی حتمی زرعی نسخہ نہیں ہے۔ آبپاشی، اسپرے، کھاد ڈالنے یا کٹائی سے پہلے مٹی کی حالت، مقامی زرعی کیلنڈر، قسم کی ضروریات اور ماہرین کے مشوروں کی تصدیق کریں۔"><strong>Important:</strong> Fasal Grid provides general weather-based screening guidance, not a guaranteed crop prescription. Verify soil conditions, local crop calendars, cultivar requirements and extension advisories before irrigation, spraying, fertilising or harvesting.</div>
+  <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e31">
+  <meta name="description" content="Fasal Grid helps Punjab farmers estimate fertilizer requirements, input costs and crop market rates.">
+  <title>Fasal Grid | Crop Cost & Market Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style2.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Fasal Grid home">
+      <img class="brand-logo" src="{{ url_for('static', filename='assets/fasal-grid-emblem.png') }}" alt="Fasal Grid logo">
+      <span><strong>FASAL GRID</strong><small>SMART FARMING TOOLS</small></span>
+    </a>
+    <nav class="top-links" aria-label="Main navigation">
+      <a href="#calculator" data-i18n="navCalculator">Calculator</a>
+      <a href="#market" data-i18n="navMarkets">Market rates</a>
+      <a href="#fertilizers" data-i18n="navFertilizers">Fertilizers</a>
+    </nav>
+    <div class="header-actions">
+      <a class="main-site-link{% if not main_site_url %} is-unconfigured{% endif %}" id="mainSiteLink"
+         href="{{ main_site_url if main_site_url else '#' }}"
+         {% if main_site_url %}target="_blank" rel="noopener noreferrer" data-configured="true"{% else %}aria-disabled="true" data-configured="false"{% endif %}>
+        <span aria-hidden="true">↗</span><span data-i18n="mainWebsite">Back to Fasal Grid</span>
+      </a>
+      <div class="language-control">
+        <label for="languageSelect" class="sr-only">Language</label>
+        <span aria-hidden="true">文A</span>
+        <select id="languageSelect" aria-label="Select language">
+          <option value="en">English</option>
+          <option value="ur">اردو</option>
+          <option value="pa">پنجابی</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="heroEyebrow">A practical tool for Punjab's farmers</p>
+        <h1 data-i18n="heroTitle">Plan your crop.<br><em>Know your costs.</em></h1>
+        <p class="hero-text" data-i18n="heroText">Estimate fertilizer quantities, compare regional bag prices and check reported mandi rates before planning your season.</p>
+        <a class="hero-cta" href="#calculator"><span data-i18n="startEstimate">Start an estimate</span><span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-visual" aria-label="Fasal Grid coverage">
+        <div class="hero-stat-panel">
+          <div class="hero-stat"><strong>41</strong><span data-i18n="heroMetricOne">Punjab districts</span></div>
+          <div class="hero-stat"><strong>03</strong><span data-i18n="heroMetricTwo">Crops supported</span></div>
+          <div class="hero-stat"><strong>03</strong><span data-i18n="heroMetricThree">Languages</span></div>
+        </div>
+        <p class="hero-visual-note" data-i18n="heroVisualNote">Fasal Grid · Practical tools for better farm planning</p>
+      </div>
+    </section>
+
+    <section class="section calculator-section" id="calculator">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="stepOne">STEP 01 · YOUR FARM</p><h2 data-i18n="calculatorTitle">Build your crop estimate</h2></div>
+        <p class="section-subtitle" data-i18n="calculatorSubtitle">Enter your land and crop details. The calculator scales published per-acre guidance to your field.</p>
+      </div>
+      <div class="calculator-layout">
+        <form class="form-card" id="calculatorForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="cropSelect" data-i18n="cropLabel">Select crop</label>
+              <select id="cropSelect" required>
+                <option value="wheat">Wheat</option><option value="rice">Rice</option><option value="cotton">Cotton</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="districtSelect" data-i18n="districtLabel">District</label>
+              <select id="districtSelect" required></select>
+            </div>
+            <div class="field">
+              <label for="areaInput" data-i18n="areaLabel">Cultivated area</label>
+              <input id="areaInput" type="number" min="0.01" max="1000000" step="0.01" value="5" required>
+            </div>
+            <div class="field">
+              <label for="unitSelect" data-i18n="unitLabel">Land unit</label>
+              <select id="unitSelect"><option value="acre">Acres</option><option value="kanal">Kanal</option><option value="hectare">Hectares</option></select>
+            </div>
+            <div class="field" id="soilField">
+              <label for="soilSelect" data-i18n="soilLabel">Soil fertility</label>
+              <select id="soilSelect"><option value="low" data-i18n="soilLow">Low / poor</option><option value="medium" selected data-i18n="soilMedium">Medium</option><option value="high" data-i18n="soilHigh">High / fertile</option></select>
+            </div>
+            <div class="field hidden" id="riceVarietyField">
+              <label for="riceVariety" data-i18n="riceVariety">Rice variety</label>
+              <select id="riceVariety"><option value="basmati">Basmati</option><option value="coarse">Coarse / IRRI</option></select>
+            </div>
+            <div class="field field-wide">
+              <label for="expectedYield" data-i18n="yieldLabel">Expected yield (optional)</label>
+              <div class="input-with-suffix"><input id="expectedYield" type="number" min="0" step="0.1" placeholder="e.g. 35"><span data-i18n="maundPerAcre">maund / acre</span></div>
+              <small data-i18n="yieldHelp">Enter your expected harvest to estimate gross crop value using the selected mandi rate.</small>
+            </div>
+          </div>
+          <div class="custom-area">
+            <div class="custom-head"><div><strong data-i18n="customTitle">Add your own fertilizer</strong><small data-i18n="customSubtitle">Optional products outside the standard recommendation</small></div><button class="text-button" id="addExtraButton" type="button">＋ <span data-i18n="addProduct">Add product</span></button></div>
+            <div id="extrasContainer" class="extras-container"><p class="empty-extra" data-i18n="noCustom">No additional fertilizer added.</p></div>
+          </div>
+          <button class="primary-button" type="submit"><span data-i18n="calculateButton">Calculate my requirements</span><span aria-hidden="true">→</span></button>
+          <p class="form-footnote" data-i18n="formFootnote">This is an estimate based on standard guidance, not a substitute for a soil test or local agronomist's advice.</p>
+        </form>
+
+        <aside class="calculator-aside">
+          <div class="aside-note">
+            <span class="note-icon">✦</span>
+            <h3 data-i18n="whyTitle">What this estimate includes</h3>
+            <ul>
+              <li data-i18n="whyOne">Fertilizer quantity scaled to your land area</li>
+              <li data-i18n="whyTwo">Estimated cost using a regional reference price</li>
+              <li data-i18n="whyThree">Reported crop rates from Punjab markets</li>
+              <li data-i18n="whyFour">Optional gross crop-value calculation</li>
+            </ul>
+          </div>
+          <div class="area-tip"><span>i</span><p><strong data-i18n="areaTipTitle">Local units</strong><br><span data-i18n="areaTipText">1 acre = 8 kanal. You can enter your land in either unit.</span></p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section results-section hidden" id="resultsSection">
+      <div class="section-heading results-heading">
+        <div><p class="eyebrow" data-i18n="stepTwo">STEP 02 · YOUR ESTIMATE</p><h2 data-i18n="resultsTitle">Your farm cost overview</h2></div>
+        <span class="result-chip" id="resultCropChip">Wheat · Lahore</span>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card summary-green"><span data-i18n="landCovered">Land covered</span><strong id="summaryArea">—</strong><small id="summaryAreaAcres">—</small></article>
+        <article class="summary-card"><span data-i18n="fertilizerBudget">Estimated fertilizer budget</span><strong id="summaryCost">—</strong><small data-i18n="wholeBagEstimate">Based on whole 50 kg bags</small></article>
+        <article class="summary-card"><span data-i18n="cropMarketRate">Crop market rate</span><strong id="summaryMarket">—</strong><small id="summaryMarketUnit">—</small></article>
+        <article class="summary-card summary-gold"><span data-i18n="grossCropValue">Estimated gross crop value</span><strong id="summaryRevenue">—</strong><small data-i18n="revenueOptional">Add expected yield to calculate</small></article>
+      </div>
+      <div class="results-grid">
+        <article class="panel fertilizer-plan">
+          <div class="panel-heading"><div><p class="eyebrow" data-i18n="fertPlanEyebrow">YOUR INPUT PLAN</p><h3 data-i18n="fertPlanTitle">Fertilizer requirements</h3></div><span class="muted-pill" id="recommendationLabel">—</span></div>
+          <div class="table-scroll"><table><thead><tr><th data-i18n="productCol">Product</th><th data-i18n="needCol">Recommended need</th><th data-i18n="buyCol">Whole bags to buy</th><th data-i18n="priceCol">Price / 50 kg bag</th><th data-i18n="costCol">Est. cost</th></tr></thead><tbody id="fertilizerTableBody"></tbody></table></div>
+          <div class="total-row"><span data-i18n="totalInputCost">Estimated fertilizer purchase cost</span><strong id="tableTotal">—</strong></div>
+          <p class="small-note" id="calculationNote"></p>
+          <p class="small-note warning-note" id="zoneNote"></p>
+        </article>
+        <article class="panel market-panel" id="market">
+          <div class="panel-heading"><div><p class="eyebrow" data-i18n="localMarketEyebrow">LOCAL MARKET</p><h3 data-i18n="marketTitle">Crop selling rates</h3></div><span class="source-status" id="marketStatus">—</span></div>
+          <div class="market-highlight"><span data-i18n="ratePerMaund">Reference rate · PKR per 40 kg (1 maund)</span><strong id="marketRateLarge">—</strong><small id="marketRateMaund">—</small></div>
+          <p class="market-caption" id="marketSourceLine"></p>
+          <div class="market-table-wrap"><table><thead><tr><th data-i18n="marketCol">Market</th><th data-i18n="ratePer100">Reported rate (PKR / 100 kg)</th></tr></thead><tbody id="marketTableBody"></tbody></table></div>
+          <p class="small-note" id="marketNote"></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section products-section" id="fertilizers">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="stepThree">STEP 03 · INPUT CATALOGUE</p><h2 data-i18n="productsTitle">Explore fertilizer products</h2></div>
+        <p class="section-subtitle" data-i18n="productsSubtitle">View bag sizes, nutrient grades and regional reference prices. Select a product to read more.</p>
+      </div>
+      <div class="price-context" id="fertilizerPriceContext"><span class="price-dot"></span><span data-i18n="priceContextLoading">Loading regional reference prices…</span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="catalogue-disclaimer" data-i18n="catalogueDisclaimer">Product cards are informational only. Prices are reference values from published reports, not a retailer offer or guaranteed shop price.</p>
+    </section>
+
+    <section class="source-section">
+      <div class="source-intro"><p class="eyebrow" data-i18n="transparencyEyebrow">DATA & TRANSPARENCY</p><h2 data-i18n="sourcesTitle">Know where the numbers come from</h2><p data-i18n="sourcesText">We label the date and source of each price. Where official public endpoints are not documented, the system uses a dated published snapshot rather than describing it as live data.</p></div>
+      <div class="source-list">
+        <a href="https://www.amis.pk/" target="_blank" rel="noopener"><span class="source-number">01</span><span><strong>AMIS Punjab</strong><small data-i18n="amisDesc">Official agriculture market information service for notified market prices.</small></span><b>↗</b></a>
+        <a href="https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.pdf" target="_blank" rel="noopener"><span class="source-number">02</span><span><strong>Pakistan Bureau of Statistics</strong><small data-i18n="pbsDesc">Weekly city-wise retail fertilizer price bulletin, dated 3 Dec 2026 in this starter build.</small></span><b>↗</b></a>
+        <a href="https://sfri.punjab.gov.pk/system/files/SFRI%20Guide%205_0.pdf" target="_blank" rel="noopener"><span class="source-number">03</span><span><strong>Soil Fertility Research Institute, Punjab</strong><small data-i18n="sfriDesc">Crop-wise fertilizer recommendations in SFRI-Guide-V (2021).</small></span><b>↗</b></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#top" aria-label="Fasal Grid home"><img class="brand-logo" src="{{ url_for('static', filename='assets/fasal-grid-emblem.png') }}" alt=""><span><strong>FASAL GRID</strong><small>SMART FARMING TOOLS</small></span></a><p data-i18n="footerText">Independent informational calculator · Confirm rates and fertilizer doses locally before purchase or application.</p><span>© 2026</span></footer>
+
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+    <div class="product-modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-image"><img id="modalImage" src="" alt="Real fertilizer product bag"><a id="modalImageCredit" class="image-credit" href="#" target="_blank" rel="noopener noreferrer">Image source</a></div>
+      <div class="modal-content"><p class="eyebrow" data-i18n="productDetails">PRODUCT DETAILS</p><h2 id="modalProductName">—</h2><p class="modal-generic" id="modalGeneric">—</p><strong class="modal-price" id="modalPrice">—</strong><p id="modalFormula">—</p><p id="modalDescription">—</p><div class="modal-meta" id="modalMeta">—</div><p class="modal-disclaimer" data-i18n="modalDisclaimer">Informational only. Check the product label, grade, authenticity and local price before buying or applying.</p></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/app2.js') }}"></script>
+</body>
+</html>
